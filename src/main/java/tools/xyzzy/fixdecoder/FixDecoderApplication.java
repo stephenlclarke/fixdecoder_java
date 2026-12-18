@@ -281,7 +281,7 @@ public final class FixDecoderApplication implements Callable<Integer> {
         }
         switch (paging.toLowerCase(Locale.ROOT)) {
             case "yes", "no", "auto" -> {
-                return;
+                // These compatibility values need no further action.
             }
             default -> throw new CommandLine.ParameterException(
                     spec.commandLine(), "invalid value for --paging: " + paging);

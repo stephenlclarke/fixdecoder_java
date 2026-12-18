@@ -38,7 +38,7 @@ jobs:
           mkdir -p .badges
           response="$(mktemp)"
           status="$(
-            curl --silent --show-error --location \
+            curl --proto '=https' --proto-redir '=https' --silent --show-error --location \
               --output "${response}" \
               --write-out "%{http_code}" \
               --header "Accept: application/vnd.github+json" \

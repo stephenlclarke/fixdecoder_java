@@ -188,7 +188,7 @@ final class FixFileProcessor {
 
     /** Waits for all workers so successful temp files can be cleaned even if one task fails. */
     private List<ProcessingResult> awaitWorkerResults(List<Future<ProcessingResult>> futures)
-            throws InterruptedException, ExecutionException, IOException {
+            throws InterruptedException, ExecutionException {
         List<ProcessingResult> results = new ArrayList<>(futures.size());
         ExecutionException failure = null;
         for (Future<ProcessingResult> future : futures) {
