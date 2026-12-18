@@ -218,12 +218,13 @@ final class DictionaryDisplay {
     /** Prints enum values under a field when verbose output is requested. */
     private void printEnums(FixDictionary.FieldDef field, int indent, PrintWriter out) {
         int enumWidth = field.enums().keySet().stream().mapToInt(String::length).max().orElse(1);
+        String enumFormat = "%%%ds".formatted(enumWidth);
         field.enums().entrySet().stream()
                 .sorted(ENUM_BY_KEY)
                 .forEach(entry -> out.printf(
                         "%s%s : %s%n",
                         spaces(indent),
-                        Ansi.colorValue(String.format("%" + enumWidth + "s", entry.getKey()), colours),
+                        Ansi.colorValue(String.format(enumFormat, entry.getKey()), colours),
                         Ansi.colorEnum(entry.getValue(), colours)));
     }
 

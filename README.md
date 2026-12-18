@@ -649,6 +649,10 @@ make regen-readme
 
 `make deploy` is intentionally omitted: releases are produced by the GitHub Actions tag workflow rather than a local deployment target.
 
+## SonarCloud Checks
+
+SonarCloud analysis uses the repository's `SONAR_TOKEN` Actions secret. Refresh it when authentication reports HTTP 403; never add token values to source files or logs. CI and `make sonar` identify the analysed Git commit by its full SHA and wait for the quality gate. The project uses the Previous version new-code baseline. Repository traffic requests allow HTTPS only, including redirects.
+
 ## Repository traffic badge
 
 The public traffic badge is generated from GitHub Insights by `.github/workflows/traffic-badge.yml`. Configure a repository secret named `TRAFFIC_TOKEN` that can call the repository traffic API; for a fine-grained personal access token, grant Repository permissions > Administration: read. The scheduled workflow publishes only the aggregate 14-day unique visitor and view counts to `.badges/traffic.json`.

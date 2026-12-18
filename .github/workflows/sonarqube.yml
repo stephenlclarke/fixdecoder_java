@@ -48,4 +48,6 @@ jobs:
           ./mvnw -B -Pcoverage
           org.sonarsource.scanner.maven:sonar-maven-plugin:5.7.0.6970:sonar
           -Dsonar.projectKey=stephenlclarke_fixdecoder_java
+          -Dsonar.projectVersion=${{ github.sha }}
+          -Dsonar.qualitygate.wait=true
           -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml

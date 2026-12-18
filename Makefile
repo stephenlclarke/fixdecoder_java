@@ -30,7 +30,7 @@ coverage:
 	@$(MVN) verify -Pcoverage
 
 sonar:
-	@bash -lc 'source ci/ci_helper.sh && ensure_sonar_token && ensure_sonar_scanner && $(MVN) verify -Pcoverage org.sonarsource.scanner.maven:sonar-maven-plugin:5.7.0.6970:sonar'
+	@bash -lc 'source ci/ci_helper.sh && ensure_sonar_token && ensure_sonar_scanner && $(MVN) verify -Pcoverage org.sonarsource.scanner.maven:sonar-maven-plugin:5.7.0.6970:sonar -Dsonar.projectVersion=$(shell git rev-parse HEAD) -Dsonar.qualitygate.wait=true'
 
 appendix-d-samples:
 	@python3 ci/generate_appendix_d_samples.py
