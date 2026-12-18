@@ -35,7 +35,7 @@ jobs:
           cache: maven
       - name: Lint workflow YAML
         run: |
-          python3 -m pip install yamllint==1.37.1
+          python3 -m pip install --only-binary=:all: yamllint==1.37.1
           yamllint .github/workflows
       - name: Ensure FIX dictionaries
         run: bash -lc 'source ci/ci_helper.sh && download_fix_specs'
